@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# UV
+# uv.lock is committed on purpose
+
+# Environment / secrets
+.env
+
+# Tooling caches
+.ruff_cache/
+.pytest_cache/
+
+# Distributions
+dist/
+build/

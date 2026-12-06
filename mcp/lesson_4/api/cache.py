@@ -35,13 +35,15 @@ class ResponseCache:
     def build_key(endpoint: str, params: Mapping[str, Any], request_id: str) -> str:
         """Ключ кэша по контексту запроса.
 
-        Ключ обязан полностью описывать контекст, иначе есть риск отдать
-        клиенту чужой ответ. Поэтому кладём в него весь контекст запроса.
+        В ключ попадает только то, что определяет сам ответ: endpoint и params.
+        request_id в ключ класть нельзя: он уникален для каждого HTTP-запроса,
+        поэтому с ним каждый запрос получает уникальный ключ и кэш никогда
+        не срабатывает (дефект v1.5.0, см. INC-001: hit_rate=0.0). Аргумент
+        оставлен в сигнатуре для совместимости вызовов, но в ключ не входит.
         """
         payload = {
             "endpoint": endpoint,
             "params": dict(sorted(params.items())),
-            "request_id": request_id,
         }
         raw = json.dumps(payload, sort_keys=True, ensure_ascii=False)
         return hashlib.sha256(raw.encode("utf-8")).hexdigest()
@@ -56,9 +58,13 @@ class ResponseCache:
         return None
 
     def set(self, key: str, value: Any) -> None:
-        self._entries.append(Entry(key=key, value=value, expires_at=time.monotonic() + self._ttl))
-        # Записи с истёкшим TTL всё равно не отдаются из get(), так что
-        # отдельная чистка не нужна.
+        now = time.monotonic()
+        # Истёкшие записи get() не отдаёт, но без чистки они остаются в списке
+        # навсегда: кэш растёт линейно с числом запросов (см. INC-001), а
+        # линейный скан в get() замедляется. Чистим истёкшие при каждой записи
+        # и вытесняем прежнее значение того же ключа.
+        self._entries = [e for e in self._entries if e.expires_at > now and e.key != key]
+        self._entries.append(Entry(key=key, value=value, expires_at=now + self._ttl))
 
     @property
     def size(self) -> int:

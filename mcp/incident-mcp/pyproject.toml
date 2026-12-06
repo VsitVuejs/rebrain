@@ -1,0 +1,34 @@
+[project]
+name = "incident-mcp"
+version = "0.1.0"
+description = "Инцидентный MCP-сервер для агента дежурного инженера (стенд incident-stand)"
+requires-python = ">=3.12"
+dependencies = [
+    "fastmcp>=2.0",
+    "psycopg[binary,pool]>=3.2",
+    "python-dotenv>=1.0",
+]
+
+[project.scripts]
+incident-mcp = "incident_mcp.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/incident_mcp"]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.8",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+# Кириллица в докстрингах/строках — осознанный выбор, не опечатка в раскладке
+ignore = ["RUF001", "RUF002", "RUF003"]

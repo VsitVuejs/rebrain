@@ -1,0 +1,31 @@
+[project]
+name = "rss-monitoring"
+version = "0.1.0"
+description = "Event-driven RSS news monitoring: monitor -> Redis queue -> FastStream worker (SpaCy NER) -> PostgreSQL"
+requires-python = ">=3.12"
+dependencies = [
+    "asyncpg>=0.29",
+    "fastapi>=0.115",
+    "faststream[redis]>=0.5.30",
+    "feedparser>=6.0.11",
+    "httpx>=0.27",
+    "pydantic-settings>=2.4",
+    "spacy>=3.8,<3.9",
+    "ru-core-news-sm @ https://github.com/explosion/spacy-models/releases/download/ru_core_news_sm-3.8.0/ru_core_news_sm-3.8.0-py3-none-any.whl",
+    "uvicorn>=0.30",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.6",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["monitor", "shared", "worker"]

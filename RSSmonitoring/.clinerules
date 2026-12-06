@@ -1,0 +1,18 @@
+# Общие правила проекта RSS Monitoring (зафиксировано из tasks.md)
+
+## Стек
+- Язык: Python 3.12
+- Пакетный менеджер: UV (в Docker — `uv pip install --system -r pyproject.toml`)
+- Форматтер и линтер: ruff. После КАЖДОГО изменения кода запускать `ruff format` и `ruff check`, все замечания исправлять.
+- Хендлер воркера: FastStream (подписчик на очередь Redis)
+- NER: SpaCy, модель ru_core_news_sm, загружается ОДИН раз при старте воркера
+- Очередь (Redis) и PostgreSQL: ТОЛЬКО через docker-compose, никаких ручных инсталляций в коде
+- Секреты и параметры подключения: из .env / pydantic-settings, не хардкодить
+
+## Архитектурные правила
+- Monitor и Worker не знают друг о друге напрямую — только через очередь Redis
+- Дедупликация: монитор хранит seen-guids в Redis; в БД уникальный ключ по news.link
+- Идемпотентная вставка: INSERT ... ON CONFLICT (link) DO NOTHING
+- Ошибка одной ленты / одного сообщения не роняет сервис: логировать и продолжать
+- RSS-ленты: российские агентства из tasks.md — РИА Новости (https://ria.ru/export/rss2/archive/index.xml), ТАСС (https://tass.ru/rss/v2.xml), Коммерсантъ (https://www.kommersant.ru/RSS/news.xml), список в .env
+- Все проверки (ruff, сборка, запуск) — через docker compose; для линта есть сервис `lint` (профиль tools): `docker compose --profile tools run --rm lint`

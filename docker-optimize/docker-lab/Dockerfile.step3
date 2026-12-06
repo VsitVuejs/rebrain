@@ -1,0 +1,45 @@
+# STEP 3: multi-stage. builder = ubuntu:24.04 + build-essential (решения 3,4,5 в decisions.md),
+# runtime = chiselled ubuntu/python:3.12-24.04_stable (Pebble-entrypoint переопределён!).
+# Зависимости ставятся через uv sync -> COPY .venv. На step3 все зависимости ещё «полные»
+# (dev + offline), чтобы изолировать эффект именно multi-stage; чистка — step4.
+
+# ---------- builder ----------
+FROM ubuntu:24.04 AS builder
+
+ENV UV_PYTHON=/usr/bin/python3.12
+ENV PYTHONUNBUFFERED=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3 \
+    python3-pip \
+    build-essential \
+    curl \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --no-cache-dir --break-system-packages uv
+
+WORKDIR /app
+
+# слои под кэш: зависимости до исходников
+COPY pyproject.toml uv.lock ./
+RUN uv sync --frozen --extra dev --group offline
+
+COPY app/ app/
+COPY tests/ tests/
+RUN uv sync --frozen --extra dev --group offline && .venv/bin/python -m pytest -q
+
+# ---------- runtime (chiselled, без шелла, non-root из коробки) ----------
+FROM ubuntu/python:3.12-24.04_stable
+
+WORKDIR /app
+
+COPY --from=builder /app/.venv /app/.venv
+COPY --from=builder /app/app /app/app
+
+ENV PYTHONUNBUFFERED=1
+
+# chiselled: ENTRYPOINT по умолчанию pebble enter — обязательно переопределяем, JSON-формат
+ENTRYPOINT ["/app/.venv/bin/python", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+EXPOSE 8000

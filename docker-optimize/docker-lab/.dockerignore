@@ -1,0 +1,35 @@
+# --- git/репозиторий ---
+.git
+.gitignore
+
+# --- окружения и кеши ---
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# --- тесты и dev-инструментарий (в образ не едут) ---
+tests/
+scripts/
+tools/
+
+# Исключение: тесты нужны builder-стадии для RUN pytest (решение 3 в decisions.md).
+# В runtime-стадию они не копируются — в финальном образе /app/tests нет.
+!tests/
+
+# --- локальные артефакты и отчёты ---
+reports/
+bench-results.md
+decisions.md
+README.md
+Dockerfile.*
+*.egg-info/
+dist/
+build/
+
+# --- секреты и локальные конфиги ---
+.env
+.env.*

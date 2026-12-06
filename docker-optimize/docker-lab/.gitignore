@@ -1,0 +1,20 @@
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# окружения
+.venv/
+venv/
+
+# кеши инструментов
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# секреты (на случай, если появятся локальные env-файлы)
+.env
+.env.*
+
+# временные артефакты bench
+*-warm

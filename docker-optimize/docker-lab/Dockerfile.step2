@@ -1,0 +1,33 @@
+# STEP 2: та же одностадийная сборка, но база python:3.12 -> ubuntu:24.04 (python 3.12 в комплекте).
+# Меряем эффект смены базового образа изолированно: структура шагов идентична baseline.
+# NOTE: pandas/numpy в установке явно — pyproject уже cleaned (решение 1), а здесь изолируем
+# эффект смены базы; уберём их на step4.
+
+FROM ubuntu:24.04
+
+ENV ADMIN_TOKEN=launch-control-dev-token
+ENV PYTHONUNBUFFERED=1
+
+RUN apt-get update && apt-get install -y \
+    python3 \
+    python3-pip \
+    build-essential \
+    git \
+    vim \
+    curl \
+    net-tools \
+    procps
+
+RUN pip install --no-cache-dir --break-system-packages uv
+
+WORKDIR /app
+
+COPY . .
+
+RUN uv pip install --system --break-system-packages -r pyproject.toml --extra dev pandas numpy
+
+RUN pytest -q
+
+EXPOSE 8000
+
+CMD uvicorn app.main:app --host 0.0.0.0 --port 8000

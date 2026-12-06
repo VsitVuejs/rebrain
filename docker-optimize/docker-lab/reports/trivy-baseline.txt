@@ -1,0 +1,194 @@
+2026-12-06T23:49:13+05:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-06T23:50:13+05:00	INFO	[python] Licenses acquired from one or more METADATA files may be subject to additional terms. Use `--debug` flag to see all affected packages.
+2026-12-06T23:50:14+05:00	WARN	Third-party SBOM may lead to inaccurate vulnerability detection
+2026-12-06T23:50:14+05:00	WARN	Recommend using Trivy to generate SBOMs
+2026-12-06T23:50:24+05:00	INFO	Detected OS	family="debian" version="13.8"
+2026-12-06T23:50:24+05:00	INFO	[debian] Detecting vulnerabilities...	os_version="13" pkg_num=477
+2026-12-06T23:50:25+05:00	INFO	Number of language-specific files	num=3
+2026-12-06T23:50:25+05:00	INFO	[python-pkg] Detecting vulnerabilities...
+2026-12-06T23:50:25+05:00	INFO	[rustbinary] Detecting vulnerabilities...
+2026-12-06T23:50:25+05:00	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.77/guide/scanner/vulnerability#severity-selection for details.
+
+Report Summary
+
+┌──────────────────────────────────────────────────────────────────────────────────┬────────────┬─────────────────┐
+│                                      Target                                      │    Type    │ Vulnerabilities │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ launch-control:baseline (debian 13.8)                                            │   debian   │       10        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ Python                                                                           │ python-pkg │        3        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ root/.cache/uv/archive-v0/-5eq0rDCh6ZUwRgS/opentelemetry_api-1.46.1.dist-info/M- │ python-pkg │        0        │
+│ ETADATA                                                                          │            │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ root/.cache/uv/archive-v0/-PCjvLRGG8JRADCl/tzdata-2026.6.dist-info/METADATA      │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ root/.cache/uv/archive-v0/032kzVMHKKjBIUbJ/annotated_types-0.8.0.dist-info/META- │ python-pkg │        0        │
+│ DATA                                                                             │            │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ root/.cache/uv/archive-v0/0sBCjhturE8xtOH4/pyyaml-6.0.4.dist-info/METADATA       │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ root/.cache/uv/archive-v0/1VDluSeuAnA8LeYm/websockets-17.4.dist-info/METADATA    │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ root/.cache/uv/archive-v0/21UxLDcu7I-5N6pT/certifi-2026.11.20.dist-info/METADATA │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ root/.cache/uv/archive-v0/2S06BaS0ifjWWVUU/h11-0.16.0.dist-info/METADATA         │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ root/.cache/uv/archive-v0/3BF03sFW_Dx1XXU3/uvicorn-0.55.0.dist-info/METADATA     │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ root/.cache/uv/archive-v0/4mK8twWvdrQjcbzE/pydantic-2.14.4.dist-info/METADATA    │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ root/.cache/uv/archive-v0/AzEHLIlICFaUFyA6/packaging-26.4.dist-info/METADATA     │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ root/.cache/uv/archive-v0/ErscsDyF3I6Bt-o0/pluggy-1.7.0.dist-info/METADATA       │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ root/.cache/uv/archive-v0/IIImbNSdVS-QGY4V/httptools-0.9.0.dist-info/METADATA    │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ root/.cache/uv/archive-v0/IuIAba2rKT4D75XR/iniconfig-2.3.1.dist-info/METADATA    │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ root/.cache/uv/archive-v0/LgZGHaX-iO6zDuLh/fastapi-0.165.2.dist-info/METADATA    │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ root/.cache/uv/archive-v0/TOpmwBrS1x5NYbqG/watchfiles-1.3.0.dist-info/METADATA   │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ root/.cache/uv/archive-v0/UXW2nYPO6ZL9ZxDa/numpy-2.5.5.dist-info/METADATA        │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ root/.cache/uv/archive-v0/WWJM7GkieHThs1sd/idna-3.21.dist-info/METADATA          │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ root/.cache/uv/archive-v0/Y8Raac8twFf7OKv-/httpcore-1.0.9.dist-info/METADATA     │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ root/.cache/uv/archive-v0/beUiYmtlj5_OPcpV/python_dotenv-1.2.4.dist-info/METADA- │ python-pkg │        0        │
+│ TA                                                                               │            │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ root/.cache/uv/archive-v0/c59cjvUud3ze3uqr/httpx-0.29.0.dist-info/METADATA       │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ root/.cache/uv/archive-v0/dt19Bgfb8TbLt2x0/pygments-2.21.0.dist-info/METADATA    │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ root/.cache/uv/archive-v0/dyWrso7vrq1PQWph/starlette-1.10.0.dist-info/METADATA   │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ root/.cache/uv/archive-v0/fUPlakcJrXPRmXWv/typing_inspection-0.4.5.dist-info/ME- │ python-pkg │        0        │
+│ TADATA                                                                           │            │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ root/.cache/uv/archive-v0/fujF8VSIaHoJjHOW/pandas-3.1.2.dist-info/METADATA       │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ root/.cache/uv/archive-v0/kl4WeYQyaOJQY92u/typing_extensions-4.16.0.dist-info/M- │ python-pkg │        0        │
+│ ETADATA                                                                          │            │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ root/.cache/uv/archive-v0/lhT6FHXuFxA3BmnQ/annotated_doc-0.0.7.dist-info/METADA- │ python-pkg │        0        │
+│ TA                                                                               │            │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ root/.cache/uv/archive-v0/nYG8z5lWCCrHEus9/uvloop-0.23.0.dist-info/METADATA      │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ root/.cache/uv/archive-v0/ogezDkS_2MhpgiBg/python_dateutil-4.0.0.dist-info/META- │ python-pkg │        0        │
+│ DATA                                                                             │            │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ root/.cache/uv/archive-v0/pTDmxKWatXI7pRua/anyio-4.16.0.dist-info/METADATA       │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ root/.cache/uv/archive-v0/s6LRbH1El3Qg1QoR/click-8.5.1.dist-info/METADATA        │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ root/.cache/uv/archive-v0/tsU277JbvYmjVkSn/pydantic_core-2.50.5.dist-info/METAD- │ python-pkg │        0        │
+│ ATA                                                                              │            │                 │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ root/.cache/uv/archive-v0/u5tCfgSjDvng8aOM/pytest-9.2.0.dist-info/METADATA       │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ usr/local/lib/python3.12/site-packages/pip-26.3.dist-info/METADATA               │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ usr/local/lib/python3.12/site-packages/uv-0.13.13.dist-info/METADATA             │ python-pkg │        0        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ usr/local/bin/uv                                                                 │ rustbinary │        1        │
+├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+│ usr/local/bin/uvx                                                                │ rustbinary │        1        │
+└──────────────────────────────────────────────────────────────────────────────────┴────────────┴─────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+launch-control:baseline (debian 13.8)
+=====================================
+Total: 10 (UNKNOWN: 8, LOW: 2, MEDIUM: 0, HIGH: 0, CRITICAL: 0)
+
+┌──────────────────┬─────────────────────┬──────────┬────────┬───────────────────┬────────────────────┬──────────────────────────────────────────────────────────────┐
+│     Library      │    Vulnerability    │ Severity │ Status │ Installed Version │   Fixed Version    │                            Title                             │
+├──────────────────┼─────────────────────┼──────────┼────────┼───────────────────┼────────────────────┼──────────────────────────────────────────────────────────────┤
+│ login.defs       │ CVE-2026-135901     │ LOW      │ fixed  │ 1:4.17.4-2        │ 1:4.17.4-2+deb13u1 │ shadow-utils: shadow-utils: newgidmap and newuidmap          │
+│                  │                     │          │        │                   │                    │ improperly validate file descriptor location, allowing       │
+│                  │                     │          │        │                   │                    │ local...                                                     │
+│                  │                     │          │        │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-135901                  │
+├──────────────────┼─────────────────────┼──────────┤        ├───────────────────┼────────────────────┼──────────────────────────────────────────────────────────────┤
+│ mercurial        │ DSA-6679-1          │ UNKNOWN  │        │ 7.0.1-2           │ 7.0.1-2+deb13u2    │ mercurial - security update                                  │
+│                  ├─────────────────────┤          │        │                   │                    ├──────────────────────────────────────────────────────────────┤
+│                  │ TEMP-0000000-2BBDE3 │          │        │                   │                    │ [HG-SA-2026-001]                                             │
+│                  │                     │          │        │                   │                    │ https://security-tracker.debian.org/tracker/TEMP-0000000-2B- │
+│                  │                     │          │        │                   │                    │ BDE3                                                         │
+│                  ├─────────────────────┤          │        │                   │                    ├──────────────────────────────────────────────────────────────┤
+│                  │ TEMP-0000000-BDEB9E │          │        │                   │                    │ [HG-SA-2026-003]                                             │
+│                  │                     │          │        │                   │                    │ https://security-tracker.debian.org/tracker/TEMP-0000000-BD- │
+│                  │                     │          │        │                   │                    │ EB9E                                                         │
+│                  ├─────────────────────┤          │        │                   │                    ├──────────────────────────────────────────────────────────────┤
+│                  │ TEMP-0000000-C5F4E9 │          │        │                   │                    │ [HG-SA-2026-004]                                             │
+│                  │                     │          │        │                   │                    │ https://security-tracker.debian.org/tracker/TEMP-0000000-C5- │
+│                  │                     │          │        │                   │                    │ F4E9                                                         │
+├──────────────────┼─────────────────────┤          │        │                   │                    ├──────────────────────────────────────────────────────────────┤
+│ mercurial-common │ DSA-6679-1          │          │        │                   │                    │ mercurial - security update                                  │
+│                  ├─────────────────────┤          │        │                   │                    ├──────────────────────────────────────────────────────────────┤
+│                  │ TEMP-0000000-2BBDE3 │          │        │                   │                    │ [HG-SA-2026-001]                                             │
+│                  │                     │          │        │                   │                    │ https://security-tracker.debian.org/tracker/TEMP-0000000-2B- │
+│                  │                     │          │        │                   │                    │ BDE3                                                         │
+│                  ├─────────────────────┤          │        │                   │                    ├──────────────────────────────────────────────────────────────┤
+│                  │ TEMP-0000000-BDEB9E │          │        │                   │                    │ [HG-SA-2026-003]                                             │
+│                  │                     │          │        │                   │                    │ https://security-tracker.debian.org/tracker/TEMP-0000000-BD- │
+│                  │                     │          │        │                   │                    │ EB9E                                                         │
+│                  ├─────────────────────┤          │        │                   │                    ├──────────────────────────────────────────────────────────────┤
+│                  │ TEMP-0000000-C5F4E9 │          │        │                   │                    │ [HG-SA-2026-004]                                             │
+│                  │                     │          │        │                   │                    │ https://security-tracker.debian.org/tracker/TEMP-0000000-C5- │
+│                  │                     │          │        │                   │                    │ F4E9                                                         │
+├──────────────────┼─────────────────────┼──────────┤        ├───────────────────┼────────────────────┼──────────────────────────────────────────────────────────────┤
+│ passwd           │ CVE-2026-135901     │ LOW      │        │ 1:4.17.4-2        │ 1:4.17.4-2+deb13u1 │ shadow-utils: shadow-utils: newgidmap and newuidmap          │
+│                  │                     │          │        │                   │                    │ improperly validate file descriptor location, allowing       │
+│                  │                     │          │        │                   │                    │ local...                                                     │
+│                  │                     │          │        │                   │                    │ https://avd.aquasec.com/nvd/cve-2026-135901                  │
+└──────────────────┴─────────────────────┴──────────┴────────┴───────────────────┴────────────────────┴──────────────────────────────────────────────────────────────┘
+
+Python (python-pkg)
+===================
+Total: 3 (UNKNOWN: 0, LOW: 1, MEDIUM: 1, HIGH: 1, CRITICAL: 0)
+
+┌────────────┬─────────────────────┬──────────┬────────┬───────────────────┬───────────────┬────────────────────────────────────────────────────────────┐
+│  Library   │    Vulnerability    │ Severity │ Status │ Installed Version │ Fixed Version │                           Title                            │
+├────────────┼─────────────────────┼──────────┼────────┼───────────────────┼───────────────┼────────────────────────────────────────────────────────────┤
+│ setuptools │ CVE-2025-47273      │ HIGH     │ fixed  │ 70.3.0            │ 78.1.1        │ setuptools: Path Traversal Vulnerability in setuptools     │
+│            │                     │          │        │                   │               │ PackageIndex                                               │
+│            │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2025-47273                 │
+│            ├─────────────────────┼──────────┤        │                   ├───────────────┼────────────────────────────────────────────────────────────┤
+│            │ CVE-2026-59890      │ MEDIUM   │        │                   │ 83.0.0        │ setuptools: setuptools: MANIFEST.in exclusion bypass in    │
+│            │                     │          │        │                   │               │ sdist via Unicode normalization collision (NFC/NFD)...     │
+│            │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-59890                 │
+│            ├─────────────────────┼──────────┤        │                   ├───────────────┼────────────────────────────────────────────────────────────┤
+│            │ GHSA-xmj3-9gf7-h52w │ LOW      │        │                   │ 84.1.0        │ setuptools: Windows path escape via namespace_packages.txt │
+│            │                     │          │        │                   │               │ during legacy wheel installation Description...            │
+│            │                     │          │        │                   │               │ https://github.com/advisories/GHSA-xmj3-9gf7-h52w          │
+└────────────┴─────────────────────┴──────────┴────────┴───────────────────┴───────────────┴────────────────────────────────────────────────────────────┘
+
+usr/local/bin/uv (rustbinary)
+=============================
+Total: 1 (UNKNOWN: 0, LOW: 0, MEDIUM: 1, HIGH: 0, CRITICAL: 0)
+
+┌─────────┬────────────────┬──────────┬────────┬───────────────────┬───────────────┬─────────────────────────────────────────────────────────┐
+│ Library │ Vulnerability  │ Severity │ Status │ Installed Version │ Fixed Version │                          Title                          │
+├─────────┼────────────────┼──────────┼────────┼───────────────────┼───────────────┼─────────────────────────────────────────────────────────┤
+│ rsa     │ CVE-2023-49092 │ MEDIUM   │ fixed  │ 0.9.10            │ 0.10.0        │ RustCrypto/RSA is a portable RSA implementation in pure │
+│         │                │          │        │                   │               │ Rust. Due to a...                                       │
+│         │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2023-49092              │
+└─────────┴────────────────┴──────────┴────────┴───────────────────┴───────────────┴─────────────────────────────────────────────────────────┘
+
+usr/local/bin/uvx (rustbinary)
+==============================
+Total: 1 (UNKNOWN: 0, LOW: 0, MEDIUM: 1, HIGH: 0, CRITICAL: 0)
+
+┌─────────┬────────────────┬──────────┬────────┬───────────────────┬───────────────┬─────────────────────────────────────────────────────────┐
+│ Library │ Vulnerability  │ Severity │ Status │ Installed Version │ Fixed Version │                          Title                          │
+├─────────┼────────────────┼──────────┼────────┼───────────────────┼───────────────┼─────────────────────────────────────────────────────────┤
+│ rsa     │ CVE-2023-49092 │ MEDIUM   │ fixed  │ 0.9.10            │ 0.10.0        │ RustCrypto/RSA is a portable RSA implementation in pure │
+│         │                │          │        │                   │               │ Rust. Due to a...                                       │
+│         │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2023-49092              │
+└─────────┴────────────────┴──────────┴────────┴───────────────────┴───────────────┴─────────────────────────────────────────────────────────┘
